@@ -14,7 +14,7 @@ export class SupabaseClientService {
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: false,
-        storageKey: 'alw-admin-auth',
+        storageKey: environment.neon ? 'alw-admin-neon-' + new URL(environment.supabaseUrl).host : 'alw-admin-auth',
       },
     },
   );

@@ -1,6 +1,15 @@
-// La clé publishable est conçue pour être embarquée côté client (comme la clé
-// EXPO_PUBLIC_ du mobile) : la sécurité des données repose sur RLS côté Supabase.
+// Défini au build via ng build --define ... . Aucune clé privée côté navigateur.
+declare const NEON_GATEWAY: string | undefined;
+const gateway = typeof NEON_GATEWAY === 'undefined' ? undefined : NEON_GATEWAY;
+if (gateway !== undefined) {
+  const url = new URL(gateway);
+  if (gateway !== url.origin || (url.protocol !== 'https:' &&
+    !(url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname)))) {
+    throw new Error('NEON_GATEWAY doit être une origine HTTPS ou locale');
+  }
+}
 export const environment = {
-  supabaseUrl: 'https://xhpwmondzarbnzciruis.supabase.co',
-  supabaseKey: 'sb_publishable_m7deqa--hK3BofZbiTzcuQ_6Q1wrzyn',
+  neon: !!gateway,
+  supabaseUrl: gateway ?? 'https://xhpwmondzarbnzciruis.supabase.co',
+  supabaseKey: gateway ? 'alw-public' : 'sb_publishable_m7deqa--hK3BofZbiTzcuQ_6Q1wrzyn',
 };
