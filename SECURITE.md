@@ -8,3 +8,6 @@
 - Les secrets résident dans les variables serveur chiffrées. En local, .env est ignoré par Git.
 - Réinitialisation via l’application mobile. Les administrateurs migrés sans credential doivent définir leur mot de passe ; ne jamais communiquer un mot de passe dans le dépôt.
 - Les remboursements réels sont externes au dashboard tant que le prestataire ne fournit pas un workflow confirmé.
+
+## Comptes de service indépendants
+La migration 002 désactive les rattachements de rôles historiques aux clients, sans modifier les comptes mobiles. L’identité et les credentials de service sont dans le schéma privé afrilove_admin. Le cookie alw_staff_session ne fonctionne pas sur l’application mobile. Les mots de passe temporaires doivent être remplacés avant toute opération privilégiée. Les réinitialisations/révocations coupent toutes les sessions. Les ancres auth.users n’ont pas de profil, e-mail ni credential ; elles conservent les contraintes d’audit et de support.

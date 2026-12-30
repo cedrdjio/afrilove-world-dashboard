@@ -11,14 +11,14 @@ Angular 22 + TypeScript, Hono/Node.js, PostgreSQL. L’interface conserve son de
 
 ## Démarrage
 1. `npm ci`
-2. Appliquer `db/001-admin.sql` en tant que propriétaire sur une branche de test, définir le mot de passe du rôle dédié via un outil sécurisé, puis déployer sur la base partagée après validation.
+2. Appliquer `db/001-admin.sql` puis `db/002-independent-staff.sql` en tant que propriétaire sur une branche de test, définir le mot de passe du rôle dédié via un outil sécurisé, puis déployer sur la base partagée après validation.
 3. Copier `.env.example` vers `.env`, configurer DATABASE_URL, ADMIN_ORIGIN, MOBILE_ORIGIN et les identifiants S3. Ne pas committer les secrets.
 4. `npm run server` puis `npm start`. Angular proxy /api vers :3001.
 5. `npm run test:api` et `npm run build`.
 6. Optionnel : `node --env-file=.env server/worker.mjs` (ou un cron réellement configuré).
 
 ## Comptes et protection
-Les identifiants sont ceux de Better Auth de l’application principale, uniquement pour les utilisateurs actifs avec un rôle admin. Les anciens administrateurs qui n’ont pas encore de credential Better Auth doivent réinitialiser leur mot de passe dans l’application mobile. Aucun mot de passe historique n’est copié. Les sessions admin sont indépendantes et durent 12 h. Ni les messages privés ni les KYC ne sont mis en cache hors ligne.
+Les comptes de service sont indépendants des comptes clients (migration `db/002-independent-staff.sql`). Les e-mails et les credentials sont dans `afrilove_admin.staff` et `afrilove_admin.staff_credentials`, les mots de passe hachés par `better-auth/crypto`. Le super-administrateur crée un compte avec un rôle et un mot de passe temporaire ; le changement est obligatoire à la première connexion. Les anciens rattachements clients sont désactivés sans supprimer les profils. Les ancres techniques sans e-mail, credential ni profil dans `auth.users` servent exclusivement aux clés étrangères historiques (audit/support). Aucune connexion à l’app mobile ni récupération de mot de passe client pour les comptes administratifs. Les sessions admin sont indépendantes et durent 12 h. Ni les messages privés ni les KYC ne sont mis en cache hors ligne.
 
 ## Limites explicites
 - Annulation d’abonnement ≠ remboursement financier : le remboursement réel doit être effectué par le prestataire; aucun faux remboursement ne sera enregistré.

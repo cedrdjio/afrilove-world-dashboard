@@ -12,6 +12,12 @@ export const routes: Routes = [
     loadComponent: lazy(() => import('./features/auth/login/login').then((m) => m.Login)),
   },
   {
+    path: 'change-password',
+    title: 'Mot de passe de service',
+    canActivate: [authGuard],
+    loadComponent: lazy(() => import('./features/auth/change-password/change-password').then(m => m.ChangePassword)),
+  },
+  {
     path: '',
     canActivate: [authGuard],
     loadComponent: lazy(() => import('./layout/shell/shell').then((m) => m.Shell)),

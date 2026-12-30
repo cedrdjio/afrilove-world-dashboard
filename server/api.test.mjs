@@ -8,3 +8,12 @@ test('private routes reject anonymous users before DB',async()=>{for(const path 
 test('cross-origin mutations blocked',async()=>{const r=await app.request('/api/rpc/admin_delete_user',{method:'POST',headers:{origin:'https://example.org'},body:'{}'});assert.equal(r.status,403);});
 test('anonymous RPC and password reset blocked',async()=>{for(const path of ['/api/rpc/admin_dashboard_stats','/api/reset-member-password']){const r=await app.request('http://localhost'+path,{method:'POST',headers:{origin:'http://localhost'},body:'{}'});assert.equal(r.status,401)}});
 test('cron requires secret',async()=>{const r=await app.request('/api/jobs/notifications');assert.equal(r.status,401)});
+
+test('staff provisioning, reset and change require a staff session',async()=>{
+ const body={email:'staff@example.invalid',displayName:'Test',role:'admin',id:'00000000-0000-0000-0000-000000000001',password:'test-password-123',currentPassword:'temp-password-123',newPassword:'other-password-123'};
+ for(const path of ['staff/create','staff/reset-password','staff/change-password']){
+  const r=await app.request('http://localhost/api/'+path,{method:'POST',headers:{origin:'http://localhost'},body:JSON.stringify(body)});
+  assert.equal(r.status,401);
+ }
+});
+test('old client cookie gives no staff session',async()=>{const r=await app.request('/api/session',{headers:{cookie:'alw_admin_session='+'a'.repeat(64)}});assert.equal(r.status,401)});

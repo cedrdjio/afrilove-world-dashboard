@@ -60,6 +60,7 @@ export class Login {
       const { email, password } = this.form.getRawValue();
       const admin = await this.auth.signIn(email, password);
       this.toast.success('Bon retour !', `Connecté en tant que ${admin.role}.`);
+      if(admin.must_change_password){await this.router.navigateByUrl('/change-password',{replaceUrl:true});return;}
       const redirect = this.route.snapshot.queryParamMap.get('redirect') ?? '/';
       await this.router.navigateByUrl(redirect.startsWith('/') && !redirect.startsWith('//') && !redirect.startsWith('/login') ? redirect : '/', {replaceUrl:true});
     } catch (error) {

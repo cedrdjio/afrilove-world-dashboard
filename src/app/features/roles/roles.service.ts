@@ -12,6 +12,8 @@ export interface AdminMember {
   created_at: string;
   email: string | null;
   last_sign_in_at: string | null;
+  must_change_password: boolean;
+  revoked: boolean;
 }
 
 /** Sprint A10 — gestion des accès back-office (super admin). */
@@ -28,15 +30,15 @@ export class RolesService {
     staleTime: 15_000,
   }));
 
-  async grant(email: string, role: AdminRole, displayName?: string): Promise<void> {
-    const { error } = await this.api.rpc('admin_grant_role', {
-      p_email: email,
-      p_role: role,
-      p_display_name: displayName || undefined,
-    });
-    if (error) {
-      throw new Error(error.message);
-    }
+  async grant(email: string, role: AdminRole, displayName: string, password: string): Promise<void> {
+    const { error } = await this.api.request('staff/create', {email,role,displayName,password});
+    if (error) throw new Error(error.message);
+    this.invalidate();
+  }
+
+  async resetPassword(id: string, password: string): Promise<void> {
+    const {error}=await this.api.request('staff/reset-password',{id,password});
+    if(error) throw new Error(error.message);
     this.invalidate();
   }
 

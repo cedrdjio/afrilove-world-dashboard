@@ -55,6 +55,9 @@ export class RolesPage {
   protected readonly newEmail = signal('');
   protected readonly newRole = signal<AdminRole>('moderator');
   protected readonly newName = signal('');
+  protected readonly newPassword = signal('');
+  protected readonly resetTarget = signal<AdminMember|null>(null);
+  protected readonly resetPassword = signal('');
   protected readonly revokeTarget = signal<AdminMember | null>(null);
   protected readonly busy = signal(false);
 
@@ -75,16 +78,28 @@ export class RolesPage {
 
   protected async grant(): Promise<void> {
     const email = this.newEmail().trim();
-    if (!email) {
-      this.toast.warning("Saisissez l'e-mail du compte");
+    if (!email || this.newPassword().length<12) {
+      this.toast.warning("Adresse e-mail et mot de passe temporaire (12 caractères minimum)");
       return;
     }
     await this.run(async () => {
-      await this.roles.grant(email, this.newRole(), this.newName().trim());
+      await this.roles.grant(email, this.newRole(), this.newName().trim(), this.newPassword());
       this.addOpen.set(false);
       this.newEmail.set('');
       this.newName.set('');
-      this.toast.success('Accès accordé');
+      this.newPassword.set('');
+      this.toast.success('Compte de service créé');
+    });
+  }
+
+  protected async confirmReset(): Promise<void> {
+    const member=this.resetTarget();
+    if(!member||this.resetPassword().length<12) return;
+    await this.run(async()=>{
+      await this.roles.resetPassword(member.user_id,this.resetPassword());
+      this.resetPassword.set('');
+      this.resetTarget.set(null);
+      this.toast.success('Mot de passe temporaire défini');
     });
   }
 

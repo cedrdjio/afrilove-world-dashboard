@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
+import { Router } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { LogOut, LucideAngularModule, Menu, Moon, Search, Sun } from 'lucide-angular';
+import { KeyRound, LogOut, LucideAngularModule, Menu, Moon, Search, Sun } from 'lucide-angular';
 import { AuthService } from '../../core/auth/auth.service';
 import { GlobalSearchService } from '../../core/services/global-search.service';
 import { ThemeService } from '../../core/services/theme.service';
@@ -27,6 +28,8 @@ export class Topbar {
   protected readonly SunIcon = Sun;
   protected readonly MoonIcon = Moon;
   protected readonly LogOutIcon = LogOut;
+  protected readonly KeyIcon = KeyRound;
+  protected readonly router=inject(Router);
 
   protected async signOut(): Promise<void> {
     await this.auth.signOut();

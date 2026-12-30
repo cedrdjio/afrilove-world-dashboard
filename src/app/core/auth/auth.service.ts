@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { QueryClient } from '@tanstack/angular-query-experimental';
 import { ROLE_LABEL, type AdminRole, type AdminUser } from '../../models/admin.model';
 import { AdminApiService } from '../services/admin-api.service';
-type Admin=AdminUser&{email:string};
+type Admin=AdminUser&{email:string;must_change_password:boolean};
 @Injectable({providedIn:'root'})
 export class AuthService {
  private readonly api=inject(AdminApiService);
@@ -12,6 +12,7 @@ export class AuthService {
  private readonly state=signal<Admin|null>(null);
  readonly admin=this.state.asReadonly();
  readonly session=computed(()=>{const a=this.state();return a?{user:{id:a.user_id,email:a.email}}:null});
+ readonly mustChangePassword=computed(()=>this.state()?.must_change_password===true);
  readonly isAuthenticated=computed(()=>this.state()!==null);
  readonly role=computed<AdminRole|null>(()=>this.state()?.role??null);
  readonly roleLabel=computed(()=>this.role()?ROLE_LABEL[this.role()!]:'');
@@ -31,6 +32,11 @@ export class AuthService {
   const r=await this.api.request<{admin:Admin}>('login',{email,password},true);
   if(r.error||!r.data?.admin)throw new Error(r.error?.message??'Accès refusé.');
   this.queries.clear();this.locked=false;this.writeLock(false);this.state.set(r.data.admin);return r.data.admin;
+ }
+ async changePassword(currentPassword:string,newPassword:string){
+  const r=await this.api.request('staff/change-password',{currentPassword,newPassword},true);
+  if(r.error)throw new Error(r.error.message);
+  this.locked=true;this.writeLock(true);await this.clear();
  }
  async signOut(){
   this.locked=true;this.writeLock(true);

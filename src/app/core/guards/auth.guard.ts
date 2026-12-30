@@ -8,7 +8,7 @@ export const authGuard: CanActivateFn = (_route, state) => {
   const router = inject(Router);
 
   if (auth.isAuthenticated()) {
-    return true;
+    return auth.mustChangePassword() && !state.url.startsWith('/change-password') ? router.createUrlTree(['/change-password']) : true;
   }
   return router.createUrlTree(['/login'], { queryParams: { redirect: state.url } });
 };

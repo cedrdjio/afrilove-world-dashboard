@@ -73,6 +73,7 @@
           {{ auth.roleLabel() }}
         </span>
       </div>
+      <button mat-menu-item (click)="router.navigateByUrl('/change-password')"><lucide-icon [img]="KeyIcon" [size]="16" class="mr-2" /> Modifier le mot de passe</button>
       <button mat-menu-item (click)="signOut()">
         <lucide-icon [img]="LogOutIcon" [size]="16" class="mr-2" />
         Se déconnecter
