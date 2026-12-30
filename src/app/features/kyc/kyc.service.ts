@@ -1,21 +1,18 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { QueryClient, injectQuery } from '@tanstack/angular-query-experimental';
 import { AuthService } from '../../core/auth/auth.service';
-import { SupabaseClientService } from '../../core/services/supabase-client.service';
+import { AdminApiService } from '../../core/services/admin-api.service';
 import type { KycListResult, KycStatus } from '../../models/users.model';
 
 export const KYC_PAGE_SIZE = 12;
-const KYC_BUCKET = 'kyc-documents';
-const SIGNED_URL_TTL_S = 3600;
 
 /** Contrôleur du module KYC : file par statut, revue (bulk), URLs signées. */
 @Injectable({ providedIn: 'root' })
 export class KycService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
   private readonly auth = inject(AuthService);
   private readonly queryClient = inject(QueryClient);
 
-  private readonly signedUrlCache = new Map<string, string>();
 
   readonly status = signal<KycStatus>('pending');
   readonly query = signal('');
@@ -35,7 +32,7 @@ export class KycService {
   }
 
   async review(ids: string[], status: 'approved' | 'rejected', reason?: string): Promise<number> {
-    const { data, error } = await this.supabase.rpc('admin_review_kyc', {
+    const { data, error } = await this.api.rpc('admin_review_kyc', {
       p_ids: ids,
       p_status: status,
       p_reason: reason,
@@ -51,22 +48,11 @@ export class KycService {
 
   /** URL signée (1 h) d'un document du bucket privé kyc-documents. */
   async signedUrl(path: string): Promise<string | null> {
-    const cached = this.signedUrlCache.get(path);
-    if (cached) {
-      return cached;
-    }
-    const { data, error } = await this.supabase.storage
-      .from(KYC_BUCKET)
-      .createSignedUrl(path, SIGNED_URL_TTL_S);
-    if (error || !data?.signedUrl) {
-      return null;
-    }
-    this.signedUrlCache.set(path, data.signedUrl);
-    return data.signedUrl;
+    return path ? '/api/kyc/'+encodeURIComponent(path) : null;
   }
 
   private async fetchList(): Promise<KycListResult> {
-    const { data, error } = await this.supabase.rpc('admin_list_kyc', {
+    const { data, error } = await this.api.rpc('admin_list_kyc', {
       p_status: this.status(),
       p_query: this.query() || undefined,
       p_limit: KYC_PAGE_SIZE,

@@ -9,7 +9,7 @@ import { KycService } from '../../../features/kyc/kyc.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (url(); as resolved) {
-      <img [src]="resolved" [alt]="alt()" class="size-full object-cover" loading="lazy" />
+      <img [src]="resolved" [alt]="alt()" class="size-full object-cover" loading="lazy" (error)="url.set(null); failed.set(true)" />
     } @else if (failed()) {
       <span class="flex size-full items-center justify-center bg-brand-500/8 text-ink-faint dark:bg-white/5 dark:text-cream-bezel2/50">
         <lucide-icon [img]="ImageOffIcon" [size]="20" />

@@ -30,7 +30,7 @@
       <button type="button" class="btn-icon glass w-auto gap-2 rounded-xl px-3 text-xs font-bold" (click)="exportAudit()"><lucide-icon [img]="ExportIcon" [size]="13" /> Export CSV</button>
     </div>
 
-    @if (auditQuery.isPending()) {
+    @if (auditQuery.isError()) { <div class="glass-card p-4 text-sm" role="alert"><p class="text-danger font-semibold">Données indisponibles.</p><button type="button" class="btn-brand mt-3" (click)="auditQuery.refetch()">Réessayer</button></div> } @else if (auditQuery.isPending()) {
       <div class="flex flex-col gap-2">@for (i of [1,2,3,4,5]; track i) { <div class="skeleton h-16"></div> }</div>
     } @else if (result(); as r) {
       @if (r.items.length === 0) {
@@ -69,7 +69,7 @@
       }
     }
   } @else {
-    @if (loginQuery.isPending()) {
+    @if (loginQuery.isError()) { <div class="glass-card p-4 text-sm" role="alert"><p class="text-danger font-semibold">Données indisponibles.</p><button type="button" class="btn-brand mt-3" (click)="loginQuery.refetch()">Réessayer</button></div> } @else if (loginQuery.isPending()) {
       <div class="flex flex-col gap-2">@for (i of [1,2,3,4]; track i) { <div class="skeleton h-12"></div> }</div>
     } @else if (loginQuery.data(); as logs) {
       @if (logs.length === 0) {

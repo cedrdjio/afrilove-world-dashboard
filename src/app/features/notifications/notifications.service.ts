@@ -1,14 +1,14 @@
 import { Injectable, inject } from '@angular/core';
 import { QueryClient, injectQuery } from '@tanstack/angular-query-experimental';
 import { AuthService } from '../../core/auth/auth.service';
-import { SupabaseClientService } from '../../core/services/supabase-client.service';
+import { AdminApiService } from '../../core/services/admin-api.service';
 import type { Json } from '../../models/database.types';
 import type { Audience, BroadcastItem, SendResult } from '../../models/notification.model';
 
 /** Sprint A7 — composition et envoi de notifications diffusées. */
 @Injectable({ providedIn: 'root' })
 export class NotificationsService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
   private readonly auth = inject(AuthService);
   private readonly queryClient = inject(QueryClient);
 
@@ -21,7 +21,7 @@ export class NotificationsService {
 
   /** Nombre de destinataires réels pour une audience (aperçu avant envoi). */
   async audienceCount(audience: Audience): Promise<number> {
-    const { data, error } = await this.supabase.rpc('admin_audience_count', {
+    const { data, error } = await this.api.rpc('admin_audience_count', {
       p_audience: audience as unknown as Json,
     });
     if (error) {
@@ -36,7 +36,7 @@ export class NotificationsService {
     audience: Audience,
     scheduledFor: string | null,
   ): Promise<SendResult> {
-    const { data, error } = await this.supabase.rpc('admin_send_notification', {
+    const { data, error } = await this.api.rpc('admin_send_notification', {
       p_title: title,
       p_body: body,
       p_audience: audience as unknown as Json,
@@ -50,7 +50,7 @@ export class NotificationsService {
   }
 
   async cancel(id: string): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_cancel_broadcast', { p_id: id });
+    const { error } = await this.api.rpc('admin_cancel_broadcast', { p_id: id });
     if (error) {
       throw new Error(error.message);
     }
@@ -62,7 +62,7 @@ export class NotificationsService {
   }
 
   private async fetchHistory(): Promise<BroadcastItem[]> {
-    const { data, error } = await this.supabase.rpc('admin_notification_history', { p_limit: 40 });
+    const { data, error } = await this.api.rpc('admin_notification_history', { p_limit: 40 });
     if (error) {
       throw new Error(error.message);
     }

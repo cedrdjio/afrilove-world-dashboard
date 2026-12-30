@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { QueryClient, injectQuery } from '@tanstack/angular-query-experimental';
 import { AuthService } from '../../core/auth/auth.service';
-import { SupabaseClientService } from '../../core/services/supabase-client.service';
+import { AdminApiService } from '../../core/services/admin-api.service';
 import type { AdminRole } from '../../models/admin.model';
 
 export interface AdminMember {
@@ -17,7 +17,7 @@ export interface AdminMember {
 /** Sprint A10 — gestion des accès back-office (super admin). */
 @Injectable({ providedIn: 'root' })
 export class RolesService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
   private readonly auth = inject(AuthService);
   private readonly queryClient = inject(QueryClient);
 
@@ -29,7 +29,7 @@ export class RolesService {
   }));
 
   async grant(email: string, role: AdminRole, displayName?: string): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_grant_role', {
+    const { error } = await this.api.rpc('admin_grant_role', {
       p_email: email,
       p_role: role,
       p_display_name: displayName || undefined,
@@ -41,7 +41,7 @@ export class RolesService {
   }
 
   async setActive(userId: string, active: boolean): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_set_admin_active', {
+    const { error } = await this.api.rpc('admin_set_admin_active', {
       p_user_id: userId,
       p_active: active,
     });
@@ -52,7 +52,7 @@ export class RolesService {
   }
 
   async revoke(userId: string): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_revoke_role', { p_user_id: userId });
+    const { error } = await this.api.rpc('admin_revoke_role', { p_user_id: userId });
     if (error) {
       throw new Error(error.message);
     }
@@ -64,7 +64,7 @@ export class RolesService {
   }
 
   private async fetchAdmins(): Promise<AdminMember[]> {
-    const { data, error } = await this.supabase.rpc('admin_list_admins');
+    const { data, error } = await this.api.rpc('admin_list_admins');
     if (error) {
       throw new Error(error.message);
     }

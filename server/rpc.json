@@ -1,0 +1,380 @@
+{
+  "admin_analytics": {
+    "role": 0,
+    "args": {
+      "p_days": "integer"
+    },
+    "set": false
+  },
+  "admin_audience_count": {
+    "role": 3,
+    "args": {
+      "p_audience": "jsonb"
+    },
+    "set": false
+  },
+  "admin_audit_list": {
+    "role": 3,
+    "args": {
+      "p_query": "text",
+      "p_target_type": "text",
+      "p_limit": "integer",
+      "p_offset": "integer"
+    },
+    "set": false
+  },
+  "admin_cancel_broadcast": {
+    "role": 3,
+    "args": {
+      "p_id": "uuid"
+    },
+    "set": false
+  },
+  "admin_cancel_subscription": {
+    "role": 3,
+    "args": {
+      "p_subscription_id": "uuid",
+      "p_refund": "boolean"
+    },
+    "set": false
+  },
+  "admin_catalog_delete": {
+    "role": 3,
+    "args": {
+      "p_catalog": "text",
+      "p_id": "uuid"
+    },
+    "set": false
+  },
+  "admin_catalog_list": {
+    "role": 3,
+    "args": {
+      "p_catalog": "text"
+    },
+    "set": false
+  },
+  "admin_catalog_upsert": {
+    "role": 3,
+    "args": {
+      "p_catalog": "text",
+      "p_row": "jsonb"
+    },
+    "set": false
+  },
+  "admin_conversation_messages": {
+    "role": 2,
+    "args": {
+      "p_match_id": "uuid",
+      "p_limit": "integer"
+    },
+    "set": false
+  },
+  "admin_dashboard_charts": {
+    "role": 0,
+    "args": {
+      "p_days": "integer"
+    },
+    "set": false
+  },
+  "admin_dashboard_stats": {
+    "role": 0,
+    "args": {},
+    "set": false
+  },
+  "admin_delete_coupon": {
+    "role": 3,
+    "args": {
+      "p_code": "text"
+    },
+    "set": false
+  },
+  "admin_delete_user": {
+    "role": 4,
+    "args": {
+      "p_user_id": "uuid"
+    },
+    "set": false
+  },
+  "admin_get_settings": {
+    "role": 3,
+    "args": {},
+    "set": false
+  },
+  "admin_get_ticket": {
+    "role": 1,
+    "args": {
+      "p_ticket_id": "uuid"
+    },
+    "set": false
+  },
+  "admin_get_user_details": {
+    "role": 1,
+    "args": {
+      "p_user_id": "uuid"
+    },
+    "set": false
+  },
+  "admin_grant_role": {
+    "role": 4,
+    "args": {
+      "p_email": "text",
+      "p_role": "public.admin_role",
+      "p_display_name": "text"
+    },
+    "set": false
+  },
+  "admin_grant_subscription": {
+    "role": 3,
+    "args": {
+      "p_user_id": "uuid",
+      "p_plan_key": "text"
+    },
+    "set": false
+  },
+  "admin_list_admins": {
+    "role": 4,
+    "args": {},
+    "set": false
+  },
+  "admin_list_coupons": {
+    "role": 3,
+    "args": {},
+    "set": false
+  },
+  "admin_list_kyc": {
+    "role": 2,
+    "args": {
+      "p_status": "text",
+      "p_query": "text",
+      "p_limit": "integer",
+      "p_offset": "integer"
+    },
+    "set": false
+  },
+  "admin_list_reports": {
+    "role": 2,
+    "args": {
+      "p_status": "text",
+      "p_query": "text",
+      "p_limit": "integer",
+      "p_offset": "integer"
+    },
+    "set": false
+  },
+  "admin_list_subscriptions": {
+    "role": 3,
+    "args": {
+      "p_status": "text",
+      "p_query": "text",
+      "p_limit": "integer",
+      "p_offset": "integer"
+    },
+    "set": false
+  },
+  "admin_list_templates": {
+    "role": 3,
+    "args": {},
+    "set": false
+  },
+  "admin_list_tickets": {
+    "role": 1,
+    "args": {
+      "p_status": "text",
+      "p_query": "text",
+      "p_limit": "integer",
+      "p_offset": "integer"
+    },
+    "set": false
+  },
+  "admin_list_users": {
+    "role": 1,
+    "args": {
+      "p_query": "text",
+      "p_status": "text",
+      "p_gender": "text",
+      "p_verified": "boolean",
+      "p_limit": "integer",
+      "p_offset": "integer"
+    },
+    "set": false
+  },
+  "admin_login_logs": {
+    "role": 3,
+    "args": {
+      "p_limit": "integer"
+    },
+    "set": false
+  },
+  "admin_moderation_stats": {
+    "role": 2,
+    "args": {},
+    "set": false
+  },
+  "admin_notification_history": {
+    "role": 3,
+    "args": {
+      "p_limit": "integer"
+    },
+    "set": false
+  },
+  "admin_premium_stats": {
+    "role": 3,
+    "args": {},
+    "set": false
+  },
+  "admin_recent_activity": {
+    "role": 0,
+    "args": {
+      "p_limit": "integer"
+    },
+    "set": true
+  },
+  "admin_reply_ticket": {
+    "role": 1,
+    "args": {
+      "p_ticket_id": "uuid",
+      "p_body": "text",
+      "p_internal": "boolean"
+    },
+    "set": false
+  },
+  "admin_review_kyc": {
+    "role": 2,
+    "args": {
+      "p_ids": "uuid[]",
+      "p_status": "text",
+      "p_reason": "text"
+    },
+    "set": false
+  },
+  "admin_review_reports": {
+    "role": 2,
+    "args": {
+      "p_ids": "uuid[]",
+      "p_status": "text"
+    },
+    "set": false
+  },
+  "admin_revoke_role": {
+    "role": 4,
+    "args": {
+      "p_user_id": "uuid"
+    },
+    "set": false
+  },
+  "admin_search_profiles": {
+    "role": 1,
+    "args": {
+      "p_query": "text",
+      "p_limit": "integer"
+    },
+    "set": true
+  },
+  "admin_send_notification": {
+    "role": 3,
+    "args": {
+      "p_title": "text",
+      "p_body": "text",
+      "p_audience": "jsonb",
+      "p_scheduled_for": "timestamp with time zone"
+    },
+    "set": false
+  },
+  "admin_set_account_status": {
+    "role": 2,
+    "args": {
+      "p_user_id": "uuid",
+      "p_status": "text",
+      "p_reason": "text"
+    },
+    "set": false
+  },
+  "admin_set_admin_active": {
+    "role": 4,
+    "args": {
+      "p_user_id": "uuid",
+      "p_active": "boolean"
+    },
+    "set": false
+  },
+  "admin_set_profile_verified": {
+    "role": 2,
+    "args": {
+      "p_user_id": "uuid",
+      "p_verified": "boolean"
+    },
+    "set": false
+  },
+  "admin_temp_ban": {
+    "role": 2,
+    "args": {
+      "p_user_id": "uuid",
+      "p_days": "integer",
+      "p_reason": "text"
+    },
+    "set": false
+  },
+  "admin_update_profile": {
+    "role": 3,
+    "args": {
+      "p_user_id": "uuid",
+      "p_patch": "jsonb"
+    },
+    "set": false
+  },
+  "admin_update_setting": {
+    "role": 3,
+    "args": {
+      "p_key": "text",
+      "p_value": "jsonb"
+    },
+    "set": false
+  },
+  "admin_update_ticket": {
+    "role": 1,
+    "args": {
+      "p_ticket_id": "uuid",
+      "p_patch": "jsonb"
+    },
+    "set": false
+  },
+  "admin_upsert_coupon": {
+    "role": 3,
+    "args": {
+      "p_code": "text",
+      "p_patch": "jsonb"
+    },
+    "set": false
+  },
+  "admin_upsert_plan": {
+    "role": 3,
+    "args": {
+      "p_key": "text",
+      "p_patch": "jsonb"
+    },
+    "set": false
+  },
+  "admin_upsert_template": {
+    "role": 3,
+    "args": {
+      "p_id": "uuid",
+      "p_patch": "jsonb"
+    },
+    "set": false
+  },
+  "admin_verify_email": {
+    "role": 3,
+    "args": {
+      "p_user_id": "uuid"
+    },
+    "set": false
+  },
+  "admin_warn_user": {
+    "role": 2,
+    "args": {
+      "p_user_id": "uuid",
+      "p_message": "text"
+    },
+    "set": false
+  }
+}

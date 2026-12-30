@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { AuthService } from '../../core/auth/auth.service';
-import { SupabaseClientService } from '../../core/services/supabase-client.service';
+import { AdminApiService } from '../../core/services/admin-api.service';
 
 export const AUDIT_PAGE_SIZE = 30;
 
@@ -26,7 +26,7 @@ export interface LoginLog {
 /** Sprint A11 — journaux d'audit et de connexion. */
 @Injectable({ providedIn: 'root' })
 export class AuditService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
   private readonly auth = inject(AuthService);
 
   readonly query = signal('');
@@ -49,7 +49,7 @@ export class AuditService {
   }));
 
   private async fetchAudit(): Promise<{ total: number; items: AuditEntry[] }> {
-    const { data, error } = await this.supabase.rpc('admin_audit_list', {
+    const { data, error } = await this.api.rpc('admin_audit_list', {
       p_query: this.query() || undefined,
       p_target_type: this.targetType() || undefined,
       p_limit: AUDIT_PAGE_SIZE,
@@ -62,7 +62,7 @@ export class AuditService {
   }
 
   private async fetchLogins(): Promise<LoginLog[]> {
-    const { data, error } = await this.supabase.rpc('admin_login_logs', { p_limit: 50 });
+    const { data, error } = await this.api.rpc('admin_login_logs', { p_limit: 50 });
     if (error) {
       throw new Error(error.message);
     }

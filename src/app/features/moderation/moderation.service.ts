@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { QueryClient, injectQuery } from '@tanstack/angular-query-experimental';
 import { AuthService } from '../../core/auth/auth.service';
-import { SupabaseClientService } from '../../core/services/supabase-client.service';
+import { AdminApiService } from '../../core/services/admin-api.service';
 import type {
   ModerationStats,
   ReportListResult,
@@ -13,7 +13,7 @@ export const REPORTS_PAGE_SIZE = 15;
 /** Contrôleur du module Modération : file des signalements + actions. */
 @Injectable({ providedIn: 'root' })
 export class ModerationService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
   private readonly auth = inject(AuthService);
   private readonly queryClient = inject(QueryClient);
 
@@ -42,7 +42,7 @@ export class ModerationService {
   }
 
   async reviewReports(ids: string[], status: ReportStatus): Promise<number> {
-    const { data, error } = await this.supabase.rpc('admin_review_reports', {
+    const { data, error } = await this.api.rpc('admin_review_reports', {
       p_ids: ids,
       p_status: status,
     });
@@ -54,7 +54,7 @@ export class ModerationService {
   }
 
   async warnUser(userId: string, message: string): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_warn_user', {
+    const { error } = await this.api.rpc('admin_warn_user', {
       p_user_id: userId,
       p_message: message,
     });
@@ -65,7 +65,7 @@ export class ModerationService {
   }
 
   async tempBan(userId: string, days: number, reason: string): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_temp_ban', {
+    const { error } = await this.api.rpc('admin_temp_ban', {
       p_user_id: userId,
       p_days: days,
       p_reason: reason,
@@ -77,7 +77,7 @@ export class ModerationService {
   }
 
   async setStatusOnUser(userId: string, status: 'active' | 'suspended' | 'banned', reason: string): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_set_account_status', {
+    const { error } = await this.api.rpc('admin_set_account_status', {
       p_user_id: userId,
       p_status: status,
       p_reason: reason || undefined,
@@ -96,7 +96,7 @@ export class ModerationService {
   }
 
   private async fetchList(): Promise<ReportListResult> {
-    const { data, error } = await this.supabase.rpc('admin_list_reports', {
+    const { data, error } = await this.api.rpc('admin_list_reports', {
       p_status: this.status(),
       p_query: this.query() || undefined,
       p_limit: REPORTS_PAGE_SIZE,
@@ -109,7 +109,7 @@ export class ModerationService {
   }
 
   private async fetchStats(): Promise<ModerationStats> {
-    const { data, error } = await this.supabase.rpc('admin_moderation_stats');
+    const { data, error } = await this.api.rpc('admin_moderation_stats');
     if (error) {
       throw new Error(error.message);
     }

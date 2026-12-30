@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { QueryClient, injectQuery } from '@tanstack/angular-query-experimental';
 import { AuthService } from '../../core/auth/auth.service';
-import { SupabaseClientService } from '../../core/services/supabase-client.service';
+import { AdminApiService } from '../../core/services/admin-api.service';
 import { ToastService } from '../../core/services/toast.service';
 import type {
   AccountStatus,
@@ -19,7 +19,7 @@ export const USERS_PAGE_SIZE = 10;
  */
 @Injectable({ providedIn: 'root' })
 export class UsersService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
   private readonly auth = inject(AuthService);
   private readonly toast = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
@@ -52,7 +52,7 @@ export class UsersService {
   }
 
   async fetchDetails(userId: string): Promise<UserDetails> {
-    const { data, error } = await this.supabase.rpc('admin_get_user_details', {
+    const { data, error } = await this.api.rpc('admin_get_user_details', {
       p_user_id: userId,
     });
     if (error) {
@@ -62,7 +62,7 @@ export class UsersService {
   }
 
   async fetchConversation(matchId: string): Promise<ConversationMessage[]> {
-    const { data, error } = await this.supabase.rpc('admin_conversation_messages', {
+    const { data, error } = await this.api.rpc('admin_conversation_messages', {
       p_match_id: matchId,
       p_limit: 100,
     });
@@ -73,7 +73,7 @@ export class UsersService {
   }
 
   async setAccountStatus(userId: string, status: AccountStatus, reason: string): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_set_account_status', {
+    const { error } = await this.api.rpc('admin_set_account_status', {
       p_user_id: userId,
       p_status: status,
       p_reason: reason || undefined,
@@ -85,7 +85,7 @@ export class UsersService {
   }
 
   async setVerified(userId: string, verified: boolean): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_set_profile_verified', {
+    const { error } = await this.api.rpc('admin_set_profile_verified', {
       p_user_id: userId,
       p_verified: verified,
     });
@@ -96,7 +96,7 @@ export class UsersService {
   }
 
   async verifyEmail(userId: string): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_verify_email', { p_user_id: userId });
+    const { error } = await this.api.rpc('admin_verify_email', { p_user_id: userId });
     if (error) {
       throw new Error(error.message);
     }
@@ -104,7 +104,7 @@ export class UsersService {
   }
 
   async updateProfile(userId: string, patch: Record<string, string>): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_update_profile', {
+    const { error } = await this.api.rpc('admin_update_profile', {
       p_user_id: userId,
       p_patch: patch as Json,
     });
@@ -115,16 +115,16 @@ export class UsersService {
   }
 
   async deleteUser(userId: string): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_delete_user', { p_user_id: userId });
+    const { error } = await this.api.rpc('admin_delete_user', { p_user_id: userId });
     if (error) {
       throw new Error(error.message);
     }
     this.invalidate(userId);
   }
 
-  /** Envoie l'e-mail Supabase de réinitialisation du mot de passe. */
+  /** Envoie l'e-mail AfriLoveWorld de réinitialisation du mot de passe. */
   async sendPasswordReset(email: string): Promise<void> {
-    const { error } = await this.supabase.auth.resetPasswordForEmail(email);
+    const { error } = await this.api.resetPassword(email);
     if (error) {
       throw new Error(error.message);
     }
@@ -141,7 +141,7 @@ export class UsersService {
 
   private async fetchList(): Promise<UserListResult> {
     const verified = this.verified();
-    const { data, error } = await this.supabase.rpc('admin_list_users', {
+    const { data, error } = await this.api.rpc('admin_list_users', {
       p_query: this.query() || undefined,
       p_status: this.status() || undefined,
       p_gender: this.gender() || undefined,

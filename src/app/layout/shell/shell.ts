@@ -14,7 +14,7 @@ import { Topbar } from '../topbar/topbar';
       <app-sidebar [(mobileOpen)]="mobileNavOpen" />
       <div class="flex min-w-0 flex-1 flex-col">
         <app-topbar (menuClick)="mobileNavOpen.set(true)" />
-        <main class="flex-1 px-4 py-6 md:px-8 lg:pl-5">
+        <main class="min-w-0 flex-1 px-3 py-5 pb-12 sm:px-4 md:px-8 lg:pl-5">
           <router-outlet />
         </main>
       </div>

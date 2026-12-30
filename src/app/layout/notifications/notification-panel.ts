@@ -54,7 +54,7 @@ interface AdminAlert {
 
       @if (open()) {
         <div
-          class="glass-card absolute right-0 z-50 mt-2 w-80 origin-top-right overflow-hidden animate-scale-in"
+          class="glass-card absolute right-0 z-50 mt-2 w-[min(20rem,calc(100vw-2rem))] origin-top-right overflow-hidden animate-scale-in"
           role="menu"
         >
           <p class="border-b border-ink/6 px-4 py-3 font-display text-sm font-bold text-ink dark:border-white/8 dark:text-cream">

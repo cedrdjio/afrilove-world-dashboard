@@ -24,7 +24,7 @@
     </div>
   </header>
 
-  @if (query.isPending()) {
+  @if (query.isError()) { <div class="glass-card p-4 text-sm" role="alert"><p class="text-danger font-semibold">Données indisponibles.</p><button type="button" class="btn-brand mt-3" (click)="query.refetch()">Réessayer</button></div> } @else if (query.isPending()) {
     <!-- Squelettes de chargement -->
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
       @for (i of [1, 2, 3, 4]; track i) {
@@ -71,7 +71,7 @@
         accent="lilac"
       />
       <app-stat-card
-        label="Revenus (abonnements actifs)"
+        label="Paiements confirmés (€ équiv.)"
         [value]="s.revenue_cents"
         [icon]="BanknoteIcon"
         format="currency"
@@ -195,7 +195,7 @@
       </div>
     </header>
 
-    @if (chartsQuery.isPending()) {
+    @if (chartsQuery.isError()) { <div class="glass-card p-4 text-sm" role="alert"><p class="text-danger font-semibold">Données indisponibles.</p><button type="button" class="btn-brand mt-3" (click)="chartsQuery.refetch()">Réessayer</button></div> } @else if (chartsQuery.isPending()) {
       <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
         @for (i of [1, 2, 3]; track i) {
           <div class="skeleton h-64"></div>
@@ -230,7 +230,7 @@
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <app-trend-chart
           title="Revenus"
-          subtitle="Nouveaux abonnements (€)"
+          subtitle="Paiements confirmés (€ équiv.)"
           [points]="revenuePoints()"
           kind="bar"
           format="currency"

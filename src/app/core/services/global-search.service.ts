@@ -1,11 +1,11 @@
 import { Injectable, inject, signal } from '@angular/core';
 import type { ProfileSearchResult } from '../../models/dashboard.model';
-import { SupabaseClientService } from './supabase-client.service';
+import { AdminApiService } from './admin-api.service';
 
 /** État de la palette de recherche globale (⌘K) + recherche instantanée de profils. */
 @Injectable({ providedIn: 'root' })
 export class GlobalSearchService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
 
   readonly isOpen = signal(false);
 
@@ -27,7 +27,7 @@ export class GlobalSearchService {
     if (trimmed.length < 2) {
       return [];
     }
-    const { data, error } = await this.supabase.rpc('admin_search_profiles', {
+    const { data, error } = await this.api.rpc('admin_search_profiles', {
       p_query: trimmed,
       p_limit: 6,
     });

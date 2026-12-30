@@ -7,7 +7,7 @@ import {
   type DashboardCharts,
 } from '../../models/dashboard.model';
 import { AuthService } from '../auth/auth.service';
-import { SupabaseClientService } from './supabase-client.service';
+import { AdminApiService } from './admin-api.service';
 
 const PERIOD_KEY = 'alw-admin-period';
 const CHARTS_REFRESH_MS = 60_000;
@@ -19,7 +19,7 @@ const ACTIVITY_REFRESH_MS = 30_000;
  */
 @Injectable({ providedIn: 'root' })
 export class DashboardChartsService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
   private readonly auth = inject(AuthService);
 
   /** Fenêtre d'analyse (7/30/90 jours), persistée entre sessions. */
@@ -52,7 +52,7 @@ export class DashboardChartsService {
   }
 
   private async fetchCharts(days: ChartPeriod): Promise<DashboardCharts> {
-    const { data, error } = await this.supabase.rpc('admin_dashboard_charts', { p_days: days });
+    const { data, error } = await this.api.rpc('admin_dashboard_charts', { p_days: days });
     if (error) {
       throw new Error(error.message);
     }
@@ -60,7 +60,7 @@ export class DashboardChartsService {
   }
 
   private async fetchActivity(): Promise<ActivityItem[]> {
-    const { data, error } = await this.supabase.rpc('admin_recent_activity', { p_limit: 12 });
+    const { data, error } = await this.api.rpc('admin_recent_activity', { p_limit: 12 });
     if (error) {
       throw new Error(error.message);
     }

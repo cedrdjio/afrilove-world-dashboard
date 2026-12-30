@@ -61,7 +61,7 @@ export class Login {
       const admin = await this.auth.signIn(email, password);
       this.toast.success('Bon retour !', `Connecté en tant que ${admin.role}.`);
       const redirect = this.route.snapshot.queryParamMap.get('redirect') ?? '/';
-      await this.router.navigateByUrl(redirect);
+      await this.router.navigateByUrl(redirect.startsWith('/') && !redirect.startsWith('//') && !redirect.startsWith('/login') ? redirect : '/', {replaceUrl:true});
     } catch (error) {
       this.errorMessage.set(error instanceof Error ? error.message : 'Connexion impossible.');
     } finally {

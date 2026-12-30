@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import type { DashboardStats } from '../../models/dashboard.model';
 import { AuthService } from '../auth/auth.service';
-import { SupabaseClientService } from './supabase-client.service';
+import { AdminApiService } from './admin-api.service';
 
 const REFRESH_INTERVAL_MS = 30_000;
 
@@ -12,7 +12,7 @@ const REFRESH_INTERVAL_MS = 30_000;
  */
 @Injectable({ providedIn: 'root' })
 export class DashboardStatsService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
   private readonly auth = inject(AuthService);
 
   readonly statsQuery = injectQuery(() => ({
@@ -24,7 +24,7 @@ export class DashboardStatsService {
   }));
 
   private async fetchStats(): Promise<DashboardStats> {
-    const { data, error } = await this.supabase.rpc('admin_dashboard_stats');
+    const { data, error } = await this.api.rpc('admin_dashboard_stats');
     if (error) {
       throw new Error(error.message);
     }

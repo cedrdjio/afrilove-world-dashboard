@@ -1,14 +1,14 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { AuthService } from '../../core/auth/auth.service';
-import { SupabaseClientService } from '../../core/services/supabase-client.service';
+import { AdminApiService } from '../../core/services/admin-api.service';
 import type { ChartPeriod } from '../../models/dashboard.model';
 import type { Analytics } from '../../models/analytics.model';
 
 /** Sprint A8 — données analytiques (RPC admin_analytics). */
 @Injectable({ providedIn: 'root' })
 export class AnalyticsService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
   private readonly auth = inject(AuthService);
 
   readonly period = signal<ChartPeriod>(30);
@@ -25,7 +25,7 @@ export class AnalyticsService {
   }
 
   private async fetch(days: ChartPeriod): Promise<Analytics> {
-    const { data, error } = await this.supabase.rpc('admin_analytics', { p_days: days });
+    const { data, error } = await this.api.rpc('admin_analytics', { p_days: days });
     if (error) {
       throw new Error(error.message);
     }

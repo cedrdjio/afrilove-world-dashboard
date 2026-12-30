@@ -1,15 +1,15 @@
 import { Injectable, inject } from '@angular/core';
-import { SupabaseClientService } from '../../core/services/supabase-client.service';
+import { AdminApiService } from '../../core/services/admin-api.service';
 import type { CatalogItem, CatalogKey } from '../../models/content.model';
 import type { Json } from '../../models/database.types';
 
 /** Accès aux catalogues de contenu (RPC génériques whitelistées). */
 @Injectable({ providedIn: 'root' })
 export class ContentService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
 
   async list(catalog: CatalogKey): Promise<CatalogItem[]> {
-    const { data, error } = await this.supabase.rpc('admin_catalog_list', { p_catalog: catalog });
+    const { data, error } = await this.api.rpc('admin_catalog_list', { p_catalog: catalog });
     if (error) {
       throw new Error(error.message);
     }
@@ -17,7 +17,7 @@ export class ContentService {
   }
 
   async upsert(catalog: CatalogKey, row: Partial<CatalogItem>): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_catalog_upsert', {
+    const { error } = await this.api.rpc('admin_catalog_upsert', {
       p_catalog: catalog,
       p_row: row as Json,
     });
@@ -27,7 +27,7 @@ export class ContentService {
   }
 
   async remove(catalog: CatalogKey, id: string): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_catalog_delete', {
+    const { error } = await this.api.rpc('admin_catalog_delete', {
       p_catalog: catalog,
       p_id: id,
     });

@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { QueryClient, injectQuery } from '@tanstack/angular-query-experimental';
 import { AuthService } from '../../core/auth/auth.service';
-import { SupabaseClientService } from '../../core/services/supabase-client.service';
+import { AdminApiService } from '../../core/services/admin-api.service';
 import type { Json } from '../../models/database.types';
 
 export interface AppSettings {
@@ -24,7 +24,7 @@ export interface MessageTemplate {
 /** Sprint A9 — réglages système et modèles de messages. */
 @Injectable({ providedIn: 'root' })
 export class SystemService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
   private readonly auth = inject(AuthService);
   private readonly queryClient = inject(QueryClient);
 
@@ -43,7 +43,7 @@ export class SystemService {
   }));
 
   async updateSetting(key: string, value: unknown): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_update_setting', {
+    const { error } = await this.api.rpc('admin_update_setting', {
       p_key: key,
       p_value: value as Json,
     });
@@ -54,7 +54,7 @@ export class SystemService {
   }
 
   async upsertTemplate(id: string | null, patch: Record<string, unknown>): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_upsert_template', {
+    const { error } = await this.api.rpc('admin_upsert_template', {
       p_id: id as string,
       p_patch: patch as Json,
     });
@@ -65,7 +65,7 @@ export class SystemService {
   }
 
   private async fetchSettings(): Promise<AppSettings> {
-    const { data, error } = await this.supabase.rpc('admin_get_settings');
+    const { data, error } = await this.api.rpc('admin_get_settings');
     if (error) {
       throw new Error(error.message);
     }
@@ -73,7 +73,7 @@ export class SystemService {
   }
 
   private async fetchTemplates(): Promise<MessageTemplate[]> {
-    const { data, error } = await this.supabase.rpc('admin_list_templates');
+    const { data, error } = await this.api.rpc('admin_list_templates');
     if (error) {
       throw new Error(error.message);
     }

@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { QueryClient, injectQuery } from '@tanstack/angular-query-experimental';
 import { AuthService } from '../../core/auth/auth.service';
-import { SupabaseClientService } from '../../core/services/supabase-client.service';
+import { AdminApiService } from '../../core/services/admin-api.service';
 import type { Json } from '../../models/database.types';
 import type {
   Coupon,
@@ -16,7 +16,7 @@ export const SUBS_PAGE_SIZE = 15;
 /** Contrôleur du module Premium : abonnements, plans, coupons, stats. */
 @Injectable({ providedIn: 'root' })
 export class PremiumService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
   private readonly auth = inject(AuthService);
   private readonly queryClient = inject(QueryClient);
 
@@ -59,7 +59,7 @@ export class PremiumService {
   }
 
   async grantSubscription(userId: string, planKey: string): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_grant_subscription', {
+    const { error } = await this.api.rpc('admin_grant_subscription', {
       p_user_id: userId,
       p_plan_key: planKey,
     });
@@ -70,7 +70,7 @@ export class PremiumService {
   }
 
   async cancelSubscription(subscriptionId: string, refund: boolean): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_cancel_subscription', {
+    const { error } = await this.api.rpc('admin_cancel_subscription', {
       p_subscription_id: subscriptionId,
       p_refund: refund,
     });
@@ -81,7 +81,7 @@ export class PremiumService {
   }
 
   async upsertPlan(key: string, patch: Record<string, unknown>): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_upsert_plan', {
+    const { error } = await this.api.rpc('admin_upsert_plan', {
       p_key: key,
       p_patch: patch as Json,
     });
@@ -93,7 +93,7 @@ export class PremiumService {
   }
 
   async upsertCoupon(code: string, patch: Record<string, unknown>): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_upsert_coupon', {
+    const { error } = await this.api.rpc('admin_upsert_coupon', {
       p_code: code,
       p_patch: patch as Json,
     });
@@ -104,7 +104,7 @@ export class PremiumService {
   }
 
   async deleteCoupon(code: string): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_delete_coupon', { p_code: code });
+    const { error } = await this.api.rpc('admin_delete_coupon', { p_code: code });
     if (error) {
       throw new Error(error.message);
     }
@@ -118,7 +118,7 @@ export class PremiumService {
   }
 
   private async fetchStats(): Promise<PremiumStats> {
-    const { data, error } = await this.supabase.rpc('admin_premium_stats');
+    const { data, error } = await this.api.rpc('admin_premium_stats');
     if (error) {
       throw new Error(error.message);
     }
@@ -126,7 +126,7 @@ export class PremiumService {
   }
 
   private async fetchSubscriptions(): Promise<SubscriptionListResult> {
-    const { data, error } = await this.supabase.rpc('admin_list_subscriptions', {
+    const { data, error } = await this.api.rpc('admin_list_subscriptions', {
       p_status: this.status() || undefined,
       p_query: this.query() || undefined,
       p_limit: SUBS_PAGE_SIZE,
@@ -139,10 +139,7 @@ export class PremiumService {
   }
 
   private async fetchPlans(): Promise<PremiumPlan[]> {
-    const { data, error } = await this.supabase
-      .from('premium_plans')
-      .select('*')
-      .order('sort_order');
+    const { data, error } = await this.api.plans();
     if (error) {
       throw new Error(error.message);
     }
@@ -150,7 +147,7 @@ export class PremiumService {
   }
 
   private async fetchCoupons(): Promise<Coupon[]> {
-    const { data, error } = await this.supabase.rpc('admin_list_coupons');
+    const { data, error } = await this.api.rpc('admin_list_coupons');
     if (error) {
       throw new Error(error.message);
     }

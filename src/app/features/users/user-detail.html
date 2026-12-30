@@ -7,7 +7,7 @@
     Retour aux utilisateurs
   </a>
 
-  @if (detailQuery.isPending()) {
+  @if (detailQuery.isError()) { <div class="glass-card p-4 text-sm" role="alert"><p class="text-danger font-semibold">Données indisponibles.</p><button type="button" class="btn-brand mt-3" (click)="detailQuery.refetch()">Réessayer</button></div> } @else if (detailQuery.isPending()) {
     <div class="skeleton h-40"></div>
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <div class="skeleton h-96"></div>
@@ -475,11 +475,10 @@
 @if (deleteOpen()) {
   <div class="fixed inset-0 z-[80] flex items-center justify-center bg-deep-black/45 px-4 backdrop-blur-sm" (click)="deleteOpen.set(false)" role="dialog" aria-modal="true">
     <div class="glass-card w-full max-w-md p-6 animate-scale-in" (click)="$event.stopPropagation()">
-      <h2 class="font-display text-lg font-bold text-danger">Supprimer définitivement ?</h2>
+      <h2 class="font-display text-lg font-bold text-danger">Désactiver et supprimer l’accès ?</h2>
       <p class="mt-2 text-sm leading-relaxed text-ink-muted dark:text-cream-bezel2">
-        Le compte, le profil, les photos, les matchs et les messages de
-        <strong class="text-ink dark:text-cream">{{ fullName() }}</strong> seront supprimés.
-        Cette action est irréversible et journalisée.
+        L’accès au compte de
+        <strong class="text-ink dark:text-cream">{{ fullName() }}</strong> sera révoqué ; son profil ne sera plus visible. Les traces nécessaires à l’audit sont conservées.
       </p>
       <div class="mt-5 flex justify-end gap-2">
         <button type="button" class="btn-icon glass w-auto rounded-xl px-4 text-sm font-bold" (click)="deleteOpen.set(false)">Annuler</button>

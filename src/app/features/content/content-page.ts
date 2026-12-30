@@ -19,7 +19,7 @@ import type { CatalogDef, CatalogItem } from '../../models/content.model';
 import { CATALOG_DEFS } from './catalog-defs';
 import { ContentService } from './content.service';
 
-/** Sprint A6 — gestion des catalogues de contenu (données réelles Supabase). */
+/** Sprint A6 — gestion des catalogues de contenu (données réelles PostgreSQL). */
 @Component({
   selector: 'app-content-page',
   imports: [LucideAngularModule],

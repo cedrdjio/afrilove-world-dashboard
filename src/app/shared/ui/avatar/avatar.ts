@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, input, signal } from '@angular/core';
 
 /** Avatar avec repli sur les initiales (dégradé marque) si pas de photo. */
 @Component({
@@ -34,6 +34,7 @@ export class Avatar {
   readonly size = input(40);
 
   protected readonly failed = signal(false);
+  constructor(){effect(()=>{this.src();this.failed.set(false);});}
 
   protected readonly initials = computed(
     () =>

@@ -76,7 +76,7 @@
   }
 
   <!-- Liste -->
-  @if (listQuery.isPending()) {
+  @if (listQuery.isError()) { <div class="glass-card p-4 text-sm" role="alert"><p class="text-danger font-semibold">Données indisponibles.</p><button type="button" class="btn-brand mt-3" (click)="listQuery.refetch()">Réessayer</button></div> } @else if (listQuery.isPending()) {
     <div class="flex flex-col gap-2">
       @for (i of [1, 2, 3, 4]; track i) {
         <div class="skeleton h-20"></div>

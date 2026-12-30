@@ -4,7 +4,7 @@
     <p class="mt-1 text-sm text-ink-muted dark:text-cream-bezel2">Paramètres de l'application, maintenance, fonctionnalités et modèles</p>
   </header>
 
-  @if (settingsQuery.isPending()) {
+  @if (settingsQuery.isError()) { <div class="glass-card p-4 text-sm" role="alert"><p class="text-danger font-semibold">Données indisponibles.</p><button type="button" class="btn-brand mt-3" (click)="settingsQuery.refetch()">Réessayer</button></div> } @else if (settingsQuery.isPending()) {
     <div class="flex flex-col gap-4">@for (i of [1,2,3]; track i) { <div class="skeleton h-32"></div> }</div>
   } @else if (settings(); as s) {
     <!-- Maintenance -->
@@ -57,8 +57,8 @@
       <article class="glass-card p-5">
         <div class="mb-3 flex items-center gap-2"><lucide-icon [img]="StorageIcon" [size]="18" class="text-brand-500 dark:text-brand-300" /><h2 class="font-display text-base font-bold text-ink dark:text-cream">Stockage & journaux</h2></div>
         <ul class="flex flex-col gap-2 text-sm text-ink-soft dark:text-cream-bezel2">
-          <li class="flex items-center justify-between"><span>Photos de profil</span><span class="font-mono text-xs text-ink-faint">bucket · profile-photos</span></li>
-          <li class="flex items-center justify-between"><span>Documents KYC</span><span class="font-mono text-xs text-ink-faint">bucket · kyc-documents (privé)</span></li>
+          <li class="flex items-center justify-between"><span>Photos de profil</span><span class="font-mono text-xs text-ink-faint">Neon Object Storage</span></li>
+          <li class="flex items-center justify-between"><span>Documents KYC</span><span class="font-mono text-xs text-ink-faint">Stockage privé</span></li>
           <li><a routerLink="/audit" class="inline-flex items-center gap-1.5 font-semibold text-brand-500 hover:underline dark:text-brand-300"><lucide-icon [img]="LogIcon" [size]="14" /> Consulter les journaux d'audit →</a></li>
         </ul>
       </article>
@@ -67,7 +67,7 @@
     <!-- Modèles de messages -->
     <article class="glass-card p-5">
       <h2 class="mb-3 font-display text-base font-bold text-ink dark:text-cream">Modèles de messages</h2>
-      @if (templatesQuery.isPending()) {
+      @if (templatesQuery.isError()) { <div class="glass-card p-4 text-sm" role="alert"><p class="text-danger font-semibold">Données indisponibles.</p><button type="button" class="btn-brand mt-3" (click)="templatesQuery.refetch()">Réessayer</button></div> } @else if (templatesQuery.isPending()) {
         <div class="flex flex-col gap-2">@for (i of [1,2,3]; track i) { <div class="skeleton h-14"></div> }</div>
       } @else if (templatesQuery.data(); as templates) {
         <ul class="flex flex-col gap-2">

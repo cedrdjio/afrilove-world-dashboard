@@ -28,12 +28,12 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
       withViewTransitions(),
     ),
-    // Restaure la session Supabase avant le premier passage des guards.
+    // Restaure la session API avant le premier passage des guards.
     provideAppInitializer(() => inject(AuthService).init()),
     provideTanStackQuery(
       new QueryClient({
         defaultOptions: {
-          queries: { retry: 1, staleTime: 15_000, refetchOnWindowFocus: true },
+          queries: { retry: 1, staleTime: 15_000, refetchOnWindowFocus: true, refetchInterval: 30_000 },
         },
       }),
     ),

@@ -16,7 +16,7 @@
     </div>
   </header>
 
-  @if (query.isPending()) {
+  @if (query.isError()) { <div class="glass-card p-4 text-sm" role="alert"><p class="text-danger font-semibold">Données indisponibles.</p><button type="button" class="btn-brand mt-3" (click)="query.refetch()">Réessayer</button></div> } @else if (query.isPending()) {
     <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">@for (i of [1,2,3,4,5,6,7,8]; track i) { <div class="skeleton h-28"></div> }</div>
   } @else if (data(); as d) {
     <!-- KPIs -->
@@ -48,7 +48,7 @@
       <div class="glass-card p-4"><p class="font-display text-xl font-bold text-ink tabular-nums dark:text-cream">{{ d.new_users | compactNumber }}</p><p class="text-xs text-ink-muted dark:text-cream-bezel2">Nouveaux ({{ analytics.period() }} j)</p></div>
       <div class="glass-card p-4"><p class="font-display text-xl font-bold text-ink tabular-nums dark:text-cream">{{ d.verified_users | compactNumber }}</p><p class="text-xs text-ink-muted dark:text-cream-bezel2">Profils vérifiés</p></div>
       <div class="glass-card p-4"><p class="font-display text-xl font-bold text-ink tabular-nums dark:text-cream">{{ d.premium_users | compactNumber }}</p><p class="text-xs text-ink-muted dark:text-cream-bezel2">Membres premium</p></div>
-      <div class="glass-card p-4"><p class="font-display text-xl font-bold text-ink tabular-nums dark:text-cream">{{ formatEuros(d.revenue_period_cents) }}</p><p class="text-xs text-ink-muted dark:text-cream-bezel2">Revenus ({{ analytics.period() }} j)</p></div>
+      <div class="glass-card p-4"><p class="font-display text-xl font-bold text-ink tabular-nums dark:text-cream">{{ formatEuros(d.revenue_period_cents) }}</p><p class="text-xs text-ink-muted dark:text-cream-bezel2">Paiements confirmés ({{ analytics.period() }} j)</p></div>
     </div>
 
     <!-- Tops -->

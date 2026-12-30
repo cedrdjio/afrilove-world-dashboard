@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { QueryClient, injectQuery } from '@tanstack/angular-query-experimental';
 import { AuthService } from '../../core/auth/auth.service';
-import { SupabaseClientService } from '../../core/services/supabase-client.service';
+import { AdminApiService } from '../../core/services/admin-api.service';
 import type { Json } from '../../models/database.types';
 
 export const TICKETS_PAGE_SIZE = 20;
@@ -51,7 +51,7 @@ export interface TicketListResult {
 /** Sprint A12 — tickets de support. */
 @Injectable({ providedIn: 'root' })
 export class SupportService {
-  private readonly supabase = inject(SupabaseClientService).client;
+  private readonly api = inject(AdminApiService).client;
   private readonly auth = inject(AuthService);
   private readonly queryClient = inject(QueryClient);
 
@@ -73,7 +73,7 @@ export class SupportService {
   }
 
   async fetchTicket(id: string): Promise<TicketDetail> {
-    const { data, error } = await this.supabase.rpc('admin_get_ticket', { p_ticket_id: id });
+    const { data, error } = await this.api.rpc('admin_get_ticket', { p_ticket_id: id });
     if (error) {
       throw new Error(error.message);
     }
@@ -81,7 +81,7 @@ export class SupportService {
   }
 
   async reply(ticketId: string, body: string, internal: boolean): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_reply_ticket', {
+    const { error } = await this.api.rpc('admin_reply_ticket', {
       p_ticket_id: ticketId,
       p_body: body,
       p_internal: internal,
@@ -93,7 +93,7 @@ export class SupportService {
   }
 
   async update(ticketId: string, patch: Record<string, unknown>): Promise<void> {
-    const { error } = await this.supabase.rpc('admin_update_ticket', {
+    const { error } = await this.api.rpc('admin_update_ticket', {
       p_ticket_id: ticketId,
       p_patch: patch as Json,
     });
@@ -108,7 +108,7 @@ export class SupportService {
   }
 
   private async fetchList(): Promise<TicketListResult> {
-    const { data, error } = await this.supabase.rpc('admin_list_tickets', {
+    const { data, error } = await this.api.rpc('admin_list_tickets', {
       p_status: this.status(),
       p_query: this.query() || undefined,
       p_limit: TICKETS_PAGE_SIZE,

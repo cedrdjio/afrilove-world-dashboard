@@ -38,7 +38,7 @@
         </span>
         <div>
           <p class="font-display text-3xl font-bold text-ink tabular-nums dark:text-cream">{{ formatEuros(s.mrr_cents) }}</p>
-          <p class="mt-1 text-sm text-ink-muted dark:text-cream-bezel2">Revenu mensuel récurrent</p>
+          <p class="mt-1 text-sm text-ink-muted dark:text-cream-bezel2">Revenu mensuel estimé (payé)</p>
         </div>
       </article>
       <article class="glass-card glass-card-hover flex flex-col gap-3 p-5">
@@ -47,7 +47,7 @@
         </span>
         <div>
           <p class="font-display text-3xl font-bold text-ink tabular-nums dark:text-cream">{{ formatEuros(s.revenue_total_cents) }}</p>
-          <p class="mt-1 text-sm text-ink-muted dark:text-cream-bezel2">Revenu cumulé</p>
+          <p class="mt-1 text-sm text-ink-muted dark:text-cream-bezel2">Paiements confirmés (€ équiv.)</p>
         </div>
       </article>
       <article class="glass-card glass-card-hover flex flex-col gap-3 p-5">
@@ -96,7 +96,7 @@
       </div>
     </div>
 
-    @if (subscriptionsQuery.isPending()) {
+    @if (subscriptionsQuery.isError()) { <div class="glass-card p-4 text-sm" role="alert"><p class="text-danger font-semibold">Données indisponibles.</p><button type="button" class="btn-brand mt-3" (click)="subscriptionsQuery.refetch()">Réessayer</button></div> } @else if (subscriptionsQuery.isPending()) {
       <div class="flex flex-col gap-2">@for (i of [1,2,3,4]; track i) { <div class="skeleton h-16"></div> }</div>
     } @else if (subscriptions(); as r) {
       @if (r.items.length === 0) {
@@ -168,7 +168,7 @@
         <lucide-icon [img]="PlusIcon" [size]="16" /> Nouveau plan
       </button>
     </div>
-    @if (plansQuery.isPending()) {
+    @if (plansQuery.isError()) { <div class="glass-card p-4 text-sm" role="alert"><p class="text-danger font-semibold">Données indisponibles.</p><button type="button" class="btn-brand mt-3" (click)="plansQuery.refetch()">Réessayer</button></div> } @else if (plansQuery.isPending()) {
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">@for (i of [1,2,3]; track i) { <div class="skeleton h-52"></div> }</div>
     } @else if (plansQuery.data(); as plans) {
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -209,7 +209,7 @@
         <lucide-icon [img]="PlusIcon" [size]="16" /> Nouveau coupon
       </button>
     </div>
-    @if (couponsQuery.isPending()) {
+    @if (couponsQuery.isError()) { <div class="glass-card p-4 text-sm" role="alert"><p class="text-danger font-semibold">Données indisponibles.</p><button type="button" class="btn-brand mt-3" (click)="couponsQuery.refetch()">Réessayer</button></div> } @else if (couponsQuery.isPending()) {
       <div class="flex flex-col gap-2">@for (i of [1,2,3]; track i) { <div class="skeleton h-16"></div> }</div>
     } @else if (couponsQuery.data(); as coupons) {
       @if (coupons.length === 0) {
@@ -262,14 +262,14 @@
       <h2 class="font-display text-lg font-bold text-ink dark:text-cream">Annuler l'abonnement</h2>
       <p class="mt-1 text-sm text-ink-muted dark:text-cream-bezel2">
         {{ sub.plan_label }} de <strong class="text-ink dark:text-cream">{{ sub.profile.name || sub.profile.email }}</strong>.
-        Le remboursement met fin à l'accès immédiatement ; l'annulation simple laisse courir jusqu'à l'échéance.
+        L’annulation ne déclenche pas de remboursement bancaire. Un remboursement doit être traité auprès du prestataire.
       </p>
       <div class="mt-5 flex flex-wrap justify-end gap-2">
         <button type="button" class="btn-icon glass w-auto rounded-xl px-4 text-sm font-bold" (click)="cancelTarget.set(null)">Fermer</button>
         <button type="button" class="btn-icon glass w-auto rounded-xl px-4 text-sm font-bold" (click)="confirmCancel(false)" [disabled]="busy()">Annuler (fin d'échéance)</button>
-        <button type="button" class="inline-flex items-center gap-2 rounded-2xl bg-danger px-5 py-2.5 font-display text-sm font-semibold text-white transition-all hover:brightness-110 disabled:opacity-60" (click)="confirmCancel(true)" [disabled]="busy()">
+        <button type="button" class="inline-flex items-center gap-2 rounded-2xl bg-danger px-5 py-2.5 font-display text-sm font-semibold text-white transition-all hover:brightness-110 disabled:opacity-60" disabled title="Remboursement à traiter auprès du prestataire">
           @if (busy()) { <lucide-icon [img]="LoaderIcon" [size]="15" class="animate-spin" /> }
-          Rembourser
+          Remboursement externe
         </button>
       </div>
     </div>

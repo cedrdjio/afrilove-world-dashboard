@@ -62,7 +62,7 @@ export class NotificationsPage {
   protected readonly counting = signal(false);
   protected readonly sending = signal(false);
 
-  // Pays réels (catalogue Supabase) pour le ciblage par pays.
+  // Pays réels (catalogue PostgreSQL) pour le ciblage par pays.
   protected readonly countries = signal<CatalogItem[]>([]);
 
   protected readonly audience = computed<Audience>(() => {
