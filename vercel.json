@@ -49,5 +49,11 @@
         }
       ]
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/jobs/notifications",
+      "schedule": "0 5 * * *"
+    }
   ]
 }

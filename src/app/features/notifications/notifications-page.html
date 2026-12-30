@@ -72,10 +72,11 @@
         <div>
           <label class="flex items-center gap-2 text-xs font-bold text-ink-soft dark:text-cream-bezel2">
             <input type="checkbox" [checked]="scheduleEnabled()" (change)="scheduleEnabled.set($any($event.target).checked)" class="size-4 accent-brand-500" />
-            Programmer l’envoi (selon l’ordonnanceur)
+            Programmer l’envoi
           </label>
           @if (scheduleEnabled()) {
             <input type="datetime-local" [value]="scheduledFor()" (input)="scheduledFor.set($any($event.target).value)" class="input-glass mt-2 !py-2.5" aria-label="Date d'envoi" />
+            <p class="mt-1 text-xs text-ink-muted">Envoi au prochain passage du traitement automatique (quotidien sur Vercel).</p>
           }
         </div>
 

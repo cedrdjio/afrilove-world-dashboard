@@ -5,9 +5,9 @@ Angular 22 + TypeScript, Hono/Node.js, PostgreSQL. L’interface conserve son de
 - `src/app` : écrans Angular, TanStack Query, guard et client API HTTP.
 - `server/app.mjs` : API indépendante, sessions admin opaques en cookie HttpOnly, vérification des rôles à chaque requête, liste fermée des procédures SQL paramétrées.
 - `server/index.mjs` : serveur Node portable ; `api/index.mjs` : adaptateur Vercel.
-- `db/001-admin.sql` : migration additive sur la base de l’application mobile. Le rôle dédié `afrilove_admin_api` ne doit jamais être livré au client.
+- `db/001-admin.sql` : migration additive sur la base de l’application mobile. `db/000-existing-admin-routines.sql` contient l’export des procédures historiques (sans données) pour une restauration PostgreSQL portable. Un dump de schéma et de données autorisé reste nécessaire pour transférer la base complète. Le rôle dédié `afrilove_admin_api` ne doit jamais être livré au client.
 - Neon fournit PostgreSQL et le stockage S3 privé ; le dashboard existant utilisait un rafraîchissement périodique, non des abonnements realtime. Actualisation toutes les 30 s des données actives.
-- `server/worker.mjs` : ordonnanceur portable pour les notifications, exécutable sur un serveur Node. Sur Vercel, un ordonnanceur externe doit appeler /api/jobs/notifications avec CRON_SECRET.
+- `server/worker.mjs` : ordonnanceur portable pour les notifications, exécutable sur un serveur Node. Sur Vercel, le passage quotidien est prévu à 05:00 UTC ; le worker portable permet un passage chaque minute. Le traitement est idempotent.
 
 ## Démarrage
 1. `npm ci`

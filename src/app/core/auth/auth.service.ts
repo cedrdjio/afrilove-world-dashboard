@@ -19,19 +19,21 @@ export class AuthService {
  readonly displayName=computed(()=>this.state()?.display_name||this.email().split('@')[0]||'Admin');
  readonly initials=computed(()=>this.displayName().split(/[\s._-]+/).filter(Boolean).slice(0,2).map(v=>v[0].toUpperCase()).join(''));
  private locked=false;
+ private readLock(){try{return localStorage.getItem('alw-admin-device-lock')==='1';}catch{return false;}}
+ private writeLock(locked:boolean){try{if(locked)localStorage.setItem('alw-admin-device-lock','1');else localStorage.removeItem('alw-admin-device-lock');}catch{/* session memory remains locked */}}
  async init(){
   this.api.onUnauthorized=()=>{if(this.state())void this.clear()};
-  if(localStorage.getItem('alw-admin-device-lock')==='1'){this.locked=true;void this.api.request('logout',{},true);return;}
+  if(this.readLock()){this.locked=true;void this.api.request('logout',{},true);return;}
   const r=await this.api.request<{admin:Admin}>('session',undefined,true);
   if(r.data?.admin&&!this.locked)this.state.set(r.data.admin);
  }
  async signIn(email:string,password:string){
   const r=await this.api.request<{admin:Admin}>('login',{email,password},true);
   if(r.error||!r.data?.admin)throw new Error(r.error?.message??'Accès refusé.');
-  this.queries.clear();this.locked=false;localStorage.removeItem('alw-admin-device-lock');this.state.set(r.data.admin);return r.data.admin;
+  this.queries.clear();this.locked=false;this.writeLock(false);this.state.set(r.data.admin);return r.data.admin;
  }
  async signOut(){
-  this.locked=true;localStorage.setItem('alw-admin-device-lock','1');
+  this.locked=true;this.writeLock(true);
   await this.clear();
   const r=await this.api.request('logout',{},true);
   if(r.error){const retry=()=>{if(this.locked)void this.api.request('logout',{},true);};window.addEventListener('online',retry,{once:true});}

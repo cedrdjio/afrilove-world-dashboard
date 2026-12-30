@@ -23,7 +23,7 @@
     // Applique le thème avant le premier rendu pour éviter tout flash.
     (function () {
       try {
-        var stored = localStorage.getItem('alw-admin-theme');
+        var stored = localStorage.getItem('alw-admin-theme-v2');
         var dark = stored === 'dark';
         if (dark) document.documentElement.classList.add('dark');
       } catch (e) { /* stockage indisponible : thème clair par défaut */ }

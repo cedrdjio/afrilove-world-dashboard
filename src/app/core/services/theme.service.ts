@@ -1,6 +1,6 @@
 import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
 
-const STORAGE_KEY = 'alw-admin-theme';
+const STORAGE_KEY = 'alw-admin-theme-v2';
 
 export type Theme = 'light' | 'dark';
 
